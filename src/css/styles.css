@@ -102,7 +102,7 @@ body {
 
 .feedback-form-email:focus,
 .feedback-form-message:focus {
-  border-color: #4e75ff;
+  border-color: #808080;
 }
 
 .feedback-form button {

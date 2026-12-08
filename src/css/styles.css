@@ -8,3 +8,125 @@ body {
   margin: 0;
   font-family: system-ui, sans-serif;
 }
+
+
+/*Gallery*/
+.gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+
+  list-style: none;
+  padding: 0;
+  margin: 24px 156px;
+  max-width: 1440px;
+}
+
+.gallery-item {
+  flex-basis: calc((100% - 48px) / 3);
+  overflow: hidden;
+}
+
+.gallery-link {
+  display: block;
+  height: 100%;
+}
+
+.gallery-image {
+  display: block;
+  width: 360px;
+  height: 200px;
+  transition: transform 250ms ease;
+}
+
+.gallery-link:hover .gallery-image {
+  transform: scale(1.05);
+}
+
+
+/*Form*/
+
+.feedback-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  width: 360px;
+  padding: 24px;
+  margin: 24px auto;
+  background-color: #fff;
+  font-family: Arial, sans-serif;
+}
+
+.feedback-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  color: #2e2f42;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+}
+
+.feedback-form-email,
+.feedback-form-message {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px 16px;
+  border: 1px solid #808080;
+  border-radius: 4px;
+  background-color: transparent;
+  color: #2e2f42;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  outline: none;
+  transition: border-color 250ms ease;
+}
+
+.feedback-form-email {
+  height: 40px;
+}
+
+.feedback-form-message {
+  min-height: 80px;
+  resize: vertical;
+}
+
+.feedback-form-email:hover,
+.feedback-form-message:hover {
+  border-color: #000;
+}
+
+.feedback-form-email:focus,
+.feedback-form-message:focus {
+  border-color: #4e75ff;
+}
+
+.feedback-form button {
+  min-width: 95px;
+  min-height: 40px;
+  padding: 8px 16px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background-color: #4e75ff;
+  color: #fff;
+  font-family: inherit;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background-color 250ms ease;
+}
+
+.feedback-form button:hover,
+.feedback-form button:focus {
+  background-color: #6c8cff;
+}
+
+.feedback-form button:active {
+  background-color: #3557d5;
+}

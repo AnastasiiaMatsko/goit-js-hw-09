@@ -1,43 +1,54 @@
+
 const form = document.querySelector('.feedback-form');
-const email = document.querySelector('.feedback-form-email');
-const message = document.querySelector('.feedback-form-message');
+const email = form.elements.email;
+const message = form.elements.message;
 
-
-const formState = {
-    email: "",
-    message: ""
+const formData = {
+  email: '',
+  message: '',
 };
+
 const savedState = localStorage.getItem('feedback-form-state');
+
 if (savedState) {
-    const parsedState = JSON.parse(savedState);
-    formState.email = parsedState.email || '';
-    formState.message = parsedState.message || '';
+  const parsedState = JSON.parse(savedState);
 
-    email.value = formState.email;
-    message.value = formState.message;
-
+  formData.email = parsedState.email || '';
+  formData.message = parsedState.message || '';
 }
 
+email.value = formData.email;
+message.value = formData.message;
+
 form.addEventListener('input', event => {
-    const { name, value } = event.target;
-    
-    formState[name] = value.trim();
-    localStorage.setItem(
-        'feedback-form-state',
-        JSON.stringify(formState)
-    );
+  const { name, value } = event.target;
+
+  if (name !== 'email' && name !== 'message') {
+    return;
+  }
+
+  formData[name] = value.trim();
+
+  localStorage.setItem(
+    'feedback-form-state',
+    JSON.stringify(formData)
+  );
 });
+
 form.addEventListener('submit', event => {
-    event.preventDefault();
+  event.preventDefault();
 
+  if (!formData.email || !formData.message) {
+    alert('Fill please all fields');
+    return;
+  }
 
-    if (!formState.email || !formState.message) {
-        alert('Fill please all fields');
-        return;
-    }
-    console.log(formState);
-    localStorage.removeItem('feedback-form-state');
-    form.reset();
-    formState.email = '';
-    formState.message = '';
+  console.log(formData);
+
+  localStorage.removeItem('feedback-form-state');
+
+  form.reset();
+
+  formData.email = '';
+  formData.message = '';
 });

@@ -1,5 +1,7 @@
+
 import GLightbox from 'glightbox';
 import 'glightbox/dist/css/glightbox.min.css';
+
 const images = [
   {
     preview:
@@ -72,7 +74,11 @@ const galleryMarkup = images
   .map(
     ({ preview, original, description }) => `
       <li class="gallery-item">
-        <a class="gallery-link" href="${original}">
+        <a
+          class="gallery-link"
+          href="${original}"
+          data-description="${description}"
+        >
           <img
             class="gallery-image"
             src="${preview}"
@@ -85,9 +91,6 @@ const galleryMarkup = images
   .join('');
 
 gallery.insertAdjacentHTML('beforeend', galleryMarkup);
-
-
-
 
 const lightbox = GLightbox({
   selector: '.gallery-link',
